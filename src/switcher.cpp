@@ -43,7 +43,9 @@ void Switcher::gatherInfo()
         KWindowInfo info(w,
                          NET::WMWindowType | NET::WMDesktop | NET::WMState | NET::XAWMState | NET::WMName,
                          NET::WM2WindowClass | NET::WM2WindowRole | NET::WM2AllowedActions);
-        if (info.valid() && info.name() != "KRunner — krunner") {
+        if (info.valid(true /* withdrawn,
+                               i.e. not current displayed windows are also valid*/)
+            && info.name() != "KRunner — krunner") {
             // ignore NET::Tool and other special window types
             NET::WindowType wType = info.windowType(NET::NormalMask | NET::DesktopMask | NET::DockMask | NET::ToolbarMask | NET::MenuMask | NET::DialogMask
                                                     | NET::OverrideMask | NET::TopMenuMask | NET::UtilityMask | NET::SplashMask);
